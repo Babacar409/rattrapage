@@ -1,0 +1,9 @@
+# Deny direct browser access to the JSON data file.
+<Files "colis.json">
+    Require all denied
+</Files>
+
+# Deny direct access to security helper (include-only).
+<Files "security.php">
+    Require all denied
+</Files>

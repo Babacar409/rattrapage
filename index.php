@@ -1,24 +1,21 @@
 <?php
-$fichier = file_get_contents("colis.json");
-$colis = json_decode($fichier, true);
+require_once __DIR__ . '/includes/data.php';
+
+$colis = loadColis();
 
 $recherche = "";
-if (isset($_GET["recherche"])){
+if (isset($_GET["recherche"])) {
     $recherche = $_GET["recherche"];
 }
 
+$pageTitle = "Liste des colis";
+require_once __DIR__ . '/includes/header.php';
 ?>
 
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Liste des colis</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-
-<h1> Liste des colis </title>
-<a href = "ajouter.php">
-    <button> Ajouter un colis</button>
+<h1>Liste des colis</h1>
+<a href="ajouter.php">
+    <button>Ajouter un colis</button>
 </a>
 <br><br>
+
+<?php require_once __DIR__ . '/includes/footer.php'; ?>
